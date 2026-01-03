@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= RESTAURANT.name %> - <%= categoryName %></title>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <h1><%= categoryName %></h1>
+
+  <ul>
+    <% menuItems.forEach(item => { %>
+      <li>
+        <!-- Inline conditional: add ⭐ if rating is 5 -->
+        <strong>
+          <%= item.name %>
+          <% if (item.rating === 5) { %> ⭐ <% } %>
+        </strong> 
+        - $<%= item.price %>
+        <br>
+        Rating: <%= item.rating %>/5
+        <p><%= item.details %></p>
+      </li>
+    <% }) %>
+  </ul>
+</body>
+</html>

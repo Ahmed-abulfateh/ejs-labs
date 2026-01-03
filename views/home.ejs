@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= RESTAURANT.name %></title>
+</head>
+<body>
+  <%- include('partials/nav') %>
+
+  <h1>Welcome to <%= RESTAURANT.name %></h1>
+  <p><strong>Address:</strong> <%= RESTAURANT.address %></p>
+  <p><strong>Phone:</strong> <%= RESTAURANT.phone %></p>
+
+  <% if (RESTAURANT.isOpen) { %>
+    <p style="color: green;">Yes we are open!</p>
+  <% } else { %>
+    <p style="color: red;">Sorry, we are closed.</p>
+  <% } %>
+  <h2>Menu</h2>
+    <ul>
+        <% RESTAURANT.menu.forEach(item => { %>
+        <li>
+            <strong><%= item.name %></strong> - $<%= item.price %>  
+            <br>
+            <em>Category:</em> <%= item.category %> | <em>Rating:</em> <%= item.rating %>/5
+            <p><%= item.details %></p>
+        </li>
+        <% }) %>
+    </ul>
+</body>
+
+</html>
